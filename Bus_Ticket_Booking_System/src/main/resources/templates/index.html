@@ -1,0 +1,8 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GoBus | Bus Tickets</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<div th:replace="~{fragments :: nav}"></div>
+<header class="hero"><span class="eyebrow">TRAVEL MADE SIMPLE</span><h1>Your journey<br><em>starts here.</em></h1><p>Find your bus, choose your seat and book your next trip.</p>
+<form class="search-card" action="/search" method="get"><label>FROM<input name="source" placeholder="e.g. Bengaluru" required></label><label>TO<input name="destination" placeholder="e.g. Mysuru" required></label><button>Search buses →</button></form>
+</header>
+<main class="container"><div class="section-head"><div><span class="eyebrow">POPULAR ROUTES</span><h2>Available buses</h2></div><span class="muted" th:text="${buses.size()} + ' services'"></span></div>
+<div class="bus-grid"><article class="bus-card" th:each="bus : ${buses}"><div class="bus-top"><span class="pill" th:text="${bus.busType}"></span><span class="muted" th:text="${bus.busNumber}"></span></div><h3 th:text="${bus.operatorName}"></h3><div class="route"><div><strong th:text="${bus.departureTime}"></strong><small th:text="${bus.source}"></small></div><span class="route-line">→</span><div><strong th:text="${bus.arrivalTime}"></strong><small th:text="${bus.destination}"></small></div></div><div class="card-foot"><strong th:text="'₹' + ${bus.fare}"></strong><a th:href="@{/bus/{id}(id=${bus.id})}">Select seats</a></div></article></div></main>
+<footer>GoBus · A demo bus reservation application</footer></body></html>
